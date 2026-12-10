@@ -336,15 +336,18 @@ def run_scenario(title, mu_blocks, *, grids, best_params, best_slate, R, K, n, C
     # Create the summary table.
     table = summary_table(runs, results, a_avg, a_now, R)
 
+    # index name
+    table.index.name = "Method"
+
     # Display the results as a formatted table.
     display(
         table.style.format({
             "clicks vs even split (%)": "{:+.2f}%",
             "final cumulative regret": "{:,.2f}",
             "std error of regret": "{:,.2f}",
-            "P(name a*_avg)": "{:.2%}",
-            "P(name a*_now)": "{:.2%}",
-            "top-3 exposure share": "{:.2%}",
+            "P(identify best item on avg)": "{:.2f}",
+            "P(identify best item at end)": "{:.2f}",
+            "top-3 exposure share": "{:.2f}",
             "compute time (s)": "{:.2f}"
         })
     )
